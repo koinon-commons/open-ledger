@@ -1,0 +1,25 @@
+{
+  "repo": "open-ledger",
+  "criteria": [
+    {
+      "id": "L1",
+      "description": "verify passes on a fresh ledger and fails, naming the entry, after any byte of any entry is changed."
+    },
+    {
+      "id": "L2",
+      "description": "entries cannot be removed or reordered without verify failing."
+    },
+    {
+      "id": "L3",
+      "description": "a redacted record never contains the original value anywhere in the ledger files (test by searching the bytes)."
+    },
+    {
+      "id": "L4",
+      "description": "publish with no records named exits with an error."
+    },
+    {
+      "id": "L5",
+      "description": "the static site builds offline and shows the banner for any SYNTHETIC or ILLUSTRATIVE entry."
+    }
+  ]
+}
