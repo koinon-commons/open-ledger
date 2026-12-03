@@ -110,7 +110,9 @@ def verify_ledger(ledger_dir: Path) -> VerifyResult:
     head_path = ledger_dir / "head.json"
     entries_dir = ledger_dir / "entries"
     if not head_path.exists() or not entries_dir.exists():
-        return VerifyResult(ok=False, entries_checked=0, error="Ledger is missing head.json or entries/.")
+        return VerifyResult(
+            ok=False, entries_checked=0, error="Ledger is missing head.json or entries/."
+        )
 
     try:
         head = json.loads(head_path.read_text(encoding="utf-8"))

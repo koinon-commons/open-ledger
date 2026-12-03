@@ -1,0 +1,55 @@
+[
+  {
+    "building_id": "SCH-001",
+    "method_name": "school-screen",
+    "method_version": "0.1.0",
+    "inputs": {
+      "inventory": "MEASURED",
+      "fragility": "ILLUSTRATIVE"
+    },
+    "results": {
+      "DS2_EXTENSIVE": {
+        "value": 0.012,
+        "unit": "1/year",
+        "provenance": "ILLUSTRATIVE",
+        "std_dev": null,
+        "samples": null,
+        "interval": [
+          0.006,
+          0.021
+        ],
+        "source_note": null
+      }
+    },
+    "overall_provenance": "ILLUSTRATIVE",
+    "seed": 42,
+    "timestamp": "2026-01-15T12:00:00Z",
+    "content_hash": "085e9474afde818d93ece5b54c24f710c7225a93a526de82613e090e656003f4"
+  },
+  {
+    "building_id": "SCH-002",
+    "method_name": "civic-monitor",
+    "method_version": "0.1.0",
+    "inputs": {
+      "accel": "SYNTHETIC"
+    },
+    "results": {
+      "shift_prob": {
+        "value": 0.35,
+        "unit": "probability",
+        "provenance": "SYNTHETIC",
+        "std_dev": null,
+        "samples": null,
+        "interval": [
+          0.2,
+          0.5
+        ],
+        "source_note": null
+      }
+    },
+    "overall_provenance": "SYNTHETIC",
+    "seed": 7,
+    "timestamp": "2026-01-15T12:00:00Z",
+    "content_hash": "00b314544326065dd6fc6f9924abdc3da76758b98711dcf4ce7ffd59a818792d"
+  }
+]
