@@ -126,7 +126,10 @@ def verify_ledger(ledger_dir: Path) -> VerifyResult:
         return VerifyResult(
             ok=False,
             entries_checked=0,
-            error=f"Entry count mismatch: head expects {expected_count}, found {len(actual_files)}.",
+            error=(
+                f"Entry count mismatch: head expects {expected_count}, "
+                f"found {len(actual_files)}."
+            ),
             failed_entry=_entry_filename(min(len(actual_files), max(0, expected_count - 1))),
         )
 
