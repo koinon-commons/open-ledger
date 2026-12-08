@@ -41,7 +41,9 @@ def test_D3_changelog_matches_tags_and_version() -> None:
         "version"
     ]
     if tags:
-        latest = max(tags, key=lambda t: ([int(x) for x in re.findall(r"\d+", t)[:3]], "-" not in t))
+        latest = max(
+            tags, key=lambda t: ([int(x) for x in re.findall(r"\d+", t)[:3]], "-" not in t)
+        )
         assert latest.lstrip("v").split("-")[0] == version.split("-")[0]
 
 
