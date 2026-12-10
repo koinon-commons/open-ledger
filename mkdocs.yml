@@ -1,0 +1,17 @@
+site_name: open-ledger
+site_description: Append-only hash-chained publication ledger and static site generator.
+repo_url: https://github.com/koinon-commons/open-ledger
+docs_dir: docs
+theme:
+  name: material
+nav:
+  - Home: index.md
+  - Modules:
+      - Ledger: ledger.md
+      - Redaction: redact.md
+      - Site: site.md
+      - CLI: cli.md
+  - Methods: METHODS.md
+  - Decisions: DECISIONS.md
+  - Dependencies: DEPENDENCIES.md
+  - Needs sources: NEEDS_SOURCES.md
