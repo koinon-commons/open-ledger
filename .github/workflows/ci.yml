@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: open-ledger
+      - uses: actions/checkout@v4
+        with:
+          repository: koinon-commons/koinon-schema
+          path: koinon-schema
+      - uses: astral-sh/setup-uv@v5
+      - name: Sync
+        working-directory: open-ledger
+        run: uv sync
+      - name: Ruff check
+        working-directory: open-ledger
+        run: uv run ruff check
+      - name: Ruff format
+        working-directory: open-ledger
+        run: uv run ruff format --check
+      - name: Pyright
+        working-directory: open-ledger
+        run: uv run pyright
+      - name: Tests
+        working-directory: open-ledger
+        run: uv run pytest -q
+      - name: Licence gate
+        working-directory: open-ledger
+        run: uv run python scripts/license_gate.py
