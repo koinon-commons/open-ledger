@@ -19,6 +19,10 @@ dev = [
     "pytest>=8.0",
     "ruff>=0.8",
 ]
+figures = [
+    "matplotlib>=3.8",
+    "pillow>=10.0",
+]
 
 [tool.uv.sources]
 koinon-schema = { path = "../koinon-schema", editable = true }

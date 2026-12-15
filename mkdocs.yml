@@ -6,6 +6,9 @@ theme:
   name: material
 nav:
   - Home: index.md
+  - Gallery: gallery.md
+  - Theory: theory.md
+  - Worked examples: examples.md
   - Modules:
       - Ledger: ledger.md
       - Redaction: redact.md
