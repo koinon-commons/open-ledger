@@ -36,6 +36,7 @@ packages = ["src/open_ledger"]
 
 [tool.ruff]
 line-length = 100
+extend-exclude = ["scripts/docs/notebooks", "docs/book"]
 target-version = "py312"
 
 [tool.ruff.lint]
@@ -44,4 +45,5 @@ select = ["E", "F", "I", "W"]
 [tool.pyright]
 typeCheckingMode = "basic"
 pythonVersion = "py312"
-include = ["src", "tests"]
+include = ["src", "tests", "examples"]
+extraPaths = ["scripts/figures"]

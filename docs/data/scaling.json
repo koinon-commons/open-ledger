@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "machine": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.9",
+    "statistic": "verify_s is the median of 5 warm passes after one first pass",
+    "note": "Wall-clock timings on the machine above; they vary by machine and disk. verify_first_s can be much larger than verify_s because of file-system caching and scanning of newly written files."
+  },
+  "rows": [
+    {
+      "n": 10,
+      "publish_s": 0.012307000113651156,
+      "verify_first_s": 0.13070750003680587,
+      "verify_s": 0.003344800090417266,
+      "bytes": 9862
+    },
+    {
+      "n": 50,
+      "publish_s": 0.05138250021263957,
+      "verify_first_s": 0.8590319000650197,
+      "verify_s": 0.014554299879819155,
+      "bytes": 49618
+    },
+    {
+      "n": 100,
+      "publish_s": 0.2760664999950677,
+      "verify_first_s": 3.640685599995777,
+      "verify_s": 0.4964312999509275,
+      "bytes": 99313
+    },
+    {
+      "n": 250,
+      "publish_s": 2.234087999910116,
+      "verify_first_s": 10.322266600094736,
+      "verify_s": 1.2899773998651654,
+      "bytes": 248698
+    },
+    {
+      "n": 500,
+      "publish_s": 5.6532605001702905,
+      "verify_first_s": 19.06262380001135,
+      "verify_s": 3.2127342999447137,
+      "bytes": 497673
+    },
+    {
+      "n": 1000,
+      "publish_s": 7.7822710000909865,
+      "verify_first_s": 42.305350499926135,
+      "verify_s": 1.6520382999442518,
+      "bytes": 995625
+    }
+  ]
+}

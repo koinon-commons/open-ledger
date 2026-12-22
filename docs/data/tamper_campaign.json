@@ -1,0 +1,509 @@
+{
+  "n": 6,
+  "cells": [
+    {
+      "mutation": "change result value",
+      "entry": 0,
+      "detected": true,
+      "failed_entry": "000000.json",
+      "error": "Corrupted entry 000000.json: 1 validation error for LedgerEntry\nassessment\n  Value error, content_hash does not match assessment contents. [type=value_error, input_value={'building_id': 'SYN-001'...e0cbfc3bce6e8f693b9a64'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "mutation": "change result value",
+      "entry": 1,
+      "detected": true,
+      "failed_entry": "000001.json",
+      "error": "Corrupted entry 000001.json: 1 validation error for LedgerEntry\nassessment\n  Value error, content_hash does not match assessment contents. [type=value_error, input_value={'building_id': 'SYN-002'...5d1313efee249475ce2098'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "mutation": "change result value",
+      "entry": 2,
+      "detected": true,
+      "failed_entry": "000002.json",
+      "error": "Corrupted entry 000002.json: 1 validation error for LedgerEntry\nassessment\n  Value error, content_hash does not match assessment contents. [type=value_error, input_value={'building_id': 'SYN-003'...73aeb04970c0ee32a29ca4'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "mutation": "change result value",
+      "entry": 3,
+      "detected": true,
+      "failed_entry": "000003.json",
+      "error": "Corrupted entry 000003.json: 1 validation error for LedgerEntry\nassessment\n  Value error, content_hash does not match assessment contents. [type=value_error, input_value={'building_id': 'SYN-004'...0f69466853fea54bfb8ebf'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "mutation": "change result value",
+      "entry": 4,
+      "detected": true,
+      "failed_entry": "000004.json",
+      "error": "Corrupted entry 000004.json: 1 validation error for LedgerEntry\nassessment\n  Value error, content_hash does not match assessment contents. [type=value_error, input_value={'building_id': 'SYN-005'...81780525ae71ddc0028efb'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "mutation": "change result value",
+      "entry": 5,
+      "detected": true,
+      "failed_entry": "000005.json",
+      "error": "Corrupted entry 000005.json: 1 validation error for LedgerEntry\nassessment\n  Value error, content_hash does not match assessment contents. [type=value_error, input_value={'building_id': 'SYN-006'...b1af7c0298db89e9b16508'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "mutation": "change building_id",
+      "entry": 0,
+      "detected": true,
+      "failed_entry": "000000.json",
+      "error": "Corrupted entry 000000.json: 1 validation error for LedgerEntry\nassessment\n  Value error, content_hash does not match assessment contents. [type=value_error, input_value={'building_id': 'FORGED',...e0cbfc3bce6e8f693b9a64'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "mutation": "change building_id",
+      "entry": 1,
+      "detected": true,
+      "failed_entry": "000001.json",
+      "error": "Corrupted entry 000001.json: 1 validation error for LedgerEntry\nassessment\n  Value error, content_hash does not match assessment contents. [type=value_error, input_value={'building_id': 'FORGED',...5d1313efee249475ce2098'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "mutation": "change building_id",
+      "entry": 2,
+      "detected": true,
+      "failed_entry": "000002.json",
+      "error": "Corrupted entry 000002.json: 1 validation error for LedgerEntry\nassessment\n  Value error, content_hash does not match assessment contents. [type=value_error, input_value={'building_id': 'FORGED',...73aeb04970c0ee32a29ca4'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "mutation": "change building_id",
+      "entry": 3,
+      "detected": true,
+      "failed_entry": "000003.json",
+      "error": "Corrupted entry 000003.json: 1 validation error for LedgerEntry\nassessment\n  Value error, content_hash does not match assessment contents. [type=value_error, input_value={'building_id': 'FORGED',...0f69466853fea54bfb8ebf'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "mutation": "change building_id",
+      "entry": 4,
+      "detected": true,
+      "failed_entry": "000004.json",
+      "error": "Corrupted entry 000004.json: 1 validation error for LedgerEntry\nassessment\n  Value error, content_hash does not match assessment contents. [type=value_error, input_value={'building_id': 'FORGED',...81780525ae71ddc0028efb'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "mutation": "change building_id",
+      "entry": 5,
+      "detected": true,
+      "failed_entry": "000005.json",
+      "error": "Corrupted entry 000005.json: 1 validation error for LedgerEntry\nassessment\n  Value error, content_hash does not match assessment contents. [type=value_error, input_value={'building_id': 'FORGED',...b1af7c0298db89e9b16508'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "mutation": "change entry timestamp",
+      "entry": 0,
+      "detected": true,
+      "failed_entry": "000000.json",
+      "error": "Entry hash mismatch in 000000.json."
+    },
+    {
+      "mutation": "change entry timestamp",
+      "entry": 1,
+      "detected": true,
+      "failed_entry": "000001.json",
+      "error": "Entry hash mismatch in 000001.json."
+    },
+    {
+      "mutation": "change entry timestamp",
+      "entry": 2,
+      "detected": true,
+      "failed_entry": "000002.json",
+      "error": "Entry hash mismatch in 000002.json."
+    },
+    {
+      "mutation": "change entry timestamp",
+      "entry": 3,
+      "detected": true,
+      "failed_entry": "000003.json",
+      "error": "Entry hash mismatch in 000003.json."
+    },
+    {
+      "mutation": "change entry timestamp",
+      "entry": 4,
+      "detected": true,
+      "failed_entry": "000004.json",
+      "error": "Entry hash mismatch in 000004.json."
+    },
+    {
+      "mutation": "change entry timestamp",
+      "entry": 5,
+      "detected": true,
+      "failed_entry": "000005.json",
+      "error": "Entry hash mismatch in 000005.json."
+    },
+    {
+      "mutation": "add redaction label",
+      "entry": 0,
+      "detected": true,
+      "failed_entry": "000000.json",
+      "error": "Entry hash mismatch in 000000.json."
+    },
+    {
+      "mutation": "add redaction label",
+      "entry": 1,
+      "detected": true,
+      "failed_entry": "000001.json",
+      "error": "Entry hash mismatch in 000001.json."
+    },
+    {
+      "mutation": "add redaction label",
+      "entry": 2,
+      "detected": true,
+      "failed_entry": "000002.json",
+      "error": "Entry hash mismatch in 000002.json."
+    },
+    {
+      "mutation": "add redaction label",
+      "entry": 3,
+      "detected": true,
+      "failed_entry": "000003.json",
+      "error": "Entry hash mismatch in 000003.json."
+    },
+    {
+      "mutation": "add redaction label",
+      "entry": 4,
+      "detected": true,
+      "failed_entry": "000004.json",
+      "error": "Entry hash mismatch in 000004.json."
+    },
+    {
+      "mutation": "add redaction label",
+      "entry": 5,
+      "detected": true,
+      "failed_entry": "000005.json",
+      "error": "Entry hash mismatch in 000005.json."
+    },
+    {
+      "mutation": "change signature_status",
+      "entry": 0,
+      "detected": true,
+      "failed_entry": "000000.json",
+      "error": "Entry hash mismatch in 000000.json."
+    },
+    {
+      "mutation": "change signature_status",
+      "entry": 1,
+      "detected": true,
+      "failed_entry": "000001.json",
+      "error": "Entry hash mismatch in 000001.json."
+    },
+    {
+      "mutation": "change signature_status",
+      "entry": 2,
+      "detected": true,
+      "failed_entry": "000002.json",
+      "error": "Entry hash mismatch in 000002.json."
+    },
+    {
+      "mutation": "change signature_status",
+      "entry": 3,
+      "detected": true,
+      "failed_entry": "000003.json",
+      "error": "Entry hash mismatch in 000003.json."
+    },
+    {
+      "mutation": "change signature_status",
+      "entry": 4,
+      "detected": true,
+      "failed_entry": "000004.json",
+      "error": "Entry hash mismatch in 000004.json."
+    },
+    {
+      "mutation": "change signature_status",
+      "entry": 5,
+      "detected": true,
+      "failed_entry": "000005.json",
+      "error": "Entry hash mismatch in 000005.json."
+    },
+    {
+      "mutation": "overwrite prev_hash",
+      "entry": 0,
+      "detected": true,
+      "failed_entry": "000000.json",
+      "error": "Broken prev_hash link in 000000.json."
+    },
+    {
+      "mutation": "overwrite prev_hash",
+      "entry": 1,
+      "detected": true,
+      "failed_entry": "000001.json",
+      "error": "Broken prev_hash link in 000001.json."
+    },
+    {
+      "mutation": "overwrite prev_hash",
+      "entry": 2,
+      "detected": true,
+      "failed_entry": "000002.json",
+      "error": "Broken prev_hash link in 000002.json."
+    },
+    {
+      "mutation": "overwrite prev_hash",
+      "entry": 3,
+      "detected": true,
+      "failed_entry": "000003.json",
+      "error": "Broken prev_hash link in 000003.json."
+    },
+    {
+      "mutation": "overwrite prev_hash",
+      "entry": 4,
+      "detected": true,
+      "failed_entry": "000004.json",
+      "error": "Broken prev_hash link in 000004.json."
+    },
+    {
+      "mutation": "overwrite prev_hash",
+      "entry": 5,
+      "detected": true,
+      "failed_entry": "000005.json",
+      "error": "Broken prev_hash link in 000005.json."
+    },
+    {
+      "mutation": "overwrite assessment_hash",
+      "entry": 0,
+      "detected": true,
+      "failed_entry": "000000.json",
+      "error": "Assessment content_hash mismatch in 000000.json."
+    },
+    {
+      "mutation": "overwrite assessment_hash",
+      "entry": 1,
+      "detected": true,
+      "failed_entry": "000001.json",
+      "error": "Assessment content_hash mismatch in 000001.json."
+    },
+    {
+      "mutation": "overwrite assessment_hash",
+      "entry": 2,
+      "detected": true,
+      "failed_entry": "000002.json",
+      "error": "Assessment content_hash mismatch in 000002.json."
+    },
+    {
+      "mutation": "overwrite assessment_hash",
+      "entry": 3,
+      "detected": true,
+      "failed_entry": "000003.json",
+      "error": "Assessment content_hash mismatch in 000003.json."
+    },
+    {
+      "mutation": "overwrite assessment_hash",
+      "entry": 4,
+      "detected": true,
+      "failed_entry": "000004.json",
+      "error": "Assessment content_hash mismatch in 000004.json."
+    },
+    {
+      "mutation": "overwrite assessment_hash",
+      "entry": 5,
+      "detected": true,
+      "failed_entry": "000005.json",
+      "error": "Assessment content_hash mismatch in 000005.json."
+    },
+    {
+      "mutation": "overwrite entry_hash",
+      "entry": 0,
+      "detected": true,
+      "failed_entry": "000000.json",
+      "error": "Entry hash mismatch in 000000.json."
+    },
+    {
+      "mutation": "overwrite entry_hash",
+      "entry": 1,
+      "detected": true,
+      "failed_entry": "000001.json",
+      "error": "Entry hash mismatch in 000001.json."
+    },
+    {
+      "mutation": "overwrite entry_hash",
+      "entry": 2,
+      "detected": true,
+      "failed_entry": "000002.json",
+      "error": "Entry hash mismatch in 000002.json."
+    },
+    {
+      "mutation": "overwrite entry_hash",
+      "entry": 3,
+      "detected": true,
+      "failed_entry": "000003.json",
+      "error": "Entry hash mismatch in 000003.json."
+    },
+    {
+      "mutation": "overwrite entry_hash",
+      "entry": 4,
+      "detected": true,
+      "failed_entry": "000004.json",
+      "error": "Entry hash mismatch in 000004.json."
+    },
+    {
+      "mutation": "overwrite entry_hash",
+      "entry": 5,
+      "detected": true,
+      "failed_entry": "000005.json",
+      "error": "Entry hash mismatch in 000005.json."
+    },
+    {
+      "mutation": "change index field",
+      "entry": 0,
+      "detected": true,
+      "failed_entry": "000000.json",
+      "error": "Index mismatch in 000000.json: expected 0, got 5."
+    },
+    {
+      "mutation": "change index field",
+      "entry": 1,
+      "detected": true,
+      "failed_entry": "000001.json",
+      "error": "Index mismatch in 000001.json: expected 1, got 6."
+    },
+    {
+      "mutation": "change index field",
+      "entry": 2,
+      "detected": true,
+      "failed_entry": "000002.json",
+      "error": "Index mismatch in 000002.json: expected 2, got 7."
+    },
+    {
+      "mutation": "change index field",
+      "entry": 3,
+      "detected": true,
+      "failed_entry": "000003.json",
+      "error": "Index mismatch in 000003.json: expected 3, got 8."
+    },
+    {
+      "mutation": "change index field",
+      "entry": 4,
+      "detected": true,
+      "failed_entry": "000004.json",
+      "error": "Index mismatch in 000004.json: expected 4, got 9."
+    },
+    {
+      "mutation": "change index field",
+      "entry": 5,
+      "detected": true,
+      "failed_entry": "000005.json",
+      "error": "Index mismatch in 000005.json: expected 5, got 10."
+    },
+    {
+      "mutation": "flip one digit in raw bytes",
+      "entry": 0,
+      "detected": true,
+      "failed_entry": "000000.json",
+      "error": "Corrupted entry 000000.json: 1 validation error for LedgerEntry\nassessment\n  Value error, content_hash does not match assessment contents. [type=value_error, input_value={'building_id': 'SYN-001'...e0cbfc3bce6e8f693b9a64'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "mutation": "flip one digit in raw bytes",
+      "entry": 1,
+      "detected": true,
+      "failed_entry": "000001.json",
+      "error": "Corrupted entry 000001.json: 1 validation error for LedgerEntry\nassessment\n  Value error, content_hash does not match assessment contents. [type=value_error, input_value={'building_id': 'SYN-002'...5d1313efee249475ce2098'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "mutation": "flip one digit in raw bytes",
+      "entry": 2,
+      "detected": true,
+      "failed_entry": "000002.json",
+      "error": "Corrupted entry 000002.json: 1 validation error for LedgerEntry\nassessment\n  Value error, content_hash does not match assessment contents. [type=value_error, input_value={'building_id': 'SYN-003'...73aeb04970c0ee32a29ca4'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "mutation": "flip one digit in raw bytes",
+      "entry": 3,
+      "detected": true,
+      "failed_entry": "000003.json",
+      "error": "Corrupted entry 000003.json: 1 validation error for LedgerEntry\nassessment\n  Value error, content_hash does not match assessment contents. [type=value_error, input_value={'building_id': 'SYN-004'...0f69466853fea54bfb8ebf'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "mutation": "flip one digit in raw bytes",
+      "entry": 4,
+      "detected": true,
+      "failed_entry": "000004.json",
+      "error": "Corrupted entry 000004.json: 1 validation error for LedgerEntry\nassessment\n  Value error, content_hash does not match assessment contents. [type=value_error, input_value={'building_id': 'SYN-005'...81780525ae71ddc0028efb'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "mutation": "flip one digit in raw bytes",
+      "entry": 5,
+      "detected": true,
+      "failed_entry": "000005.json",
+      "error": "Corrupted entry 000005.json: 1 validation error for LedgerEntry\nassessment\n  Value error, content_hash does not match assessment contents. [type=value_error, input_value={'building_id': 'SYN-006'...b1af7c0298db89e9b16508'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "mutation": "delete entry file",
+      "entry": 0,
+      "detected": true,
+      "failed_entry": "000005.json",
+      "error": "Entry count mismatch: head expects 6, found 5."
+    },
+    {
+      "mutation": "delete entry file",
+      "entry": 1,
+      "detected": true,
+      "failed_entry": "000005.json",
+      "error": "Entry count mismatch: head expects 6, found 5."
+    },
+    {
+      "mutation": "delete entry file",
+      "entry": 2,
+      "detected": true,
+      "failed_entry": "000005.json",
+      "error": "Entry count mismatch: head expects 6, found 5."
+    },
+    {
+      "mutation": "delete entry file",
+      "entry": 3,
+      "detected": true,
+      "failed_entry": "000005.json",
+      "error": "Entry count mismatch: head expects 6, found 5."
+    },
+    {
+      "mutation": "delete entry file",
+      "entry": 4,
+      "detected": true,
+      "failed_entry": "000005.json",
+      "error": "Entry count mismatch: head expects 6, found 5."
+    },
+    {
+      "mutation": "delete entry file",
+      "entry": 5,
+      "detected": true,
+      "failed_entry": "000005.json",
+      "error": "Entry count mismatch: head expects 6, found 5."
+    },
+    {
+      "mutation": "swap with next entry",
+      "entry": 0,
+      "detected": true,
+      "failed_entry": "000000.json",
+      "error": "Index mismatch in 000000.json: expected 0, got 1."
+    },
+    {
+      "mutation": "swap with next entry",
+      "entry": 1,
+      "detected": true,
+      "failed_entry": "000001.json",
+      "error": "Index mismatch in 000001.json: expected 1, got 2."
+    },
+    {
+      "mutation": "swap with next entry",
+      "entry": 2,
+      "detected": true,
+      "failed_entry": "000002.json",
+      "error": "Index mismatch in 000002.json: expected 2, got 3."
+    },
+    {
+      "mutation": "swap with next entry",
+      "entry": 3,
+      "detected": true,
+      "failed_entry": "000003.json",
+      "error": "Index mismatch in 000003.json: expected 3, got 4."
+    },
+    {
+      "mutation": "swap with next entry",
+      "entry": 4,
+      "detected": true,
+      "failed_entry": "000004.json",
+      "error": "Index mismatch in 000004.json: expected 4, got 5."
+    },
+    {
+      "mutation": "append forged entry",
+      "entry": 5,
+      "detected": true,
+      "failed_entry": "000005.json",
+      "error": "Entry count mismatch: head expects 6, found 7."
+    }
+  ]
+}
