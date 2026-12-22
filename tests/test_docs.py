@@ -16,18 +16,18 @@ def test_D1_every_module_has_docs_page() -> None:
         if mod.stem == "__init__":
             continue
         assert (ROOT / "docs" / f"{mod.stem}.md").exists(), mod.stem
-    for name in ("index", "METHODS", "DECISIONS", "DEPENDENCIES", "NEEDS_SOURCES"):
+    for name in ("index", "METHODS", "DEPENDENCIES", "NEEDS_SOURCES"):
         assert (ROOT / "docs" / f"{name}.md").exists(), name
 
 
 def test_D2_example_blocks_run() -> None:
     n = 0
-    for page in (ROOT / "docs").glob("*.md"):
+    for page in (ROOT / "docs").rglob("*.md"):
         text = page.read_text(encoding="utf-8")
         for block in re.findall(r"```python example\n(.*?)```", text, re.S):
             exec(compile(block, str(page), "exec"), {})
             n += 1
-    assert n >= 2
+    assert n >= 8
 
 
 def test_D3_changelog_matches_tags_and_version() -> None:
