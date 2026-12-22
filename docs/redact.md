@@ -1,4 +1,4 @@
-# Module open_ledger.redact
+# open_ledger.redact
 
 Purpose: coarsen location precision or withhold fields before publishing. Records that a redaction happened (labels only), never the original value.
 
@@ -21,3 +21,9 @@ a = Assessment(
 red, labels = redact_assessment(a, withhold_results=["secret"])
 assert "secret" not in red.results and labels
 ```
+
+See [Redaction and coarsening](theory/redaction.md) for what is and is not hidden and for measured grid accuracy.
+
+## Reference
+
+::: open_ledger.redact

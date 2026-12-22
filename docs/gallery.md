@@ -21,3 +21,27 @@ Each entry stores the previous entry's hash, a hash of the assessment, and its o
 The verifier walks the chain from entry 0 and stops at the first failure. Editing a later entry leaves earlier entries verified.
 
 ![Verification timeline](img/verification_timeline.png)
+
+## Tamper campaign (SYNTHETIC)
+
+72 edits of 13 kinds applied to a 6-entry ledger; every one is rejected.
+
+![Tamper campaign matrix](img/tamper_campaign.png)
+
+## Avalanche (SYNTHETIC entry, real SHA-256)
+
+2000 single-bit flips of one entry's canonical JSON, seed 0.
+
+![Avalanche histogram](img/avalanche.png)
+
+## Coarsening accuracy vs latitude (SYNTHETIC points)
+
+Target 1000 m; 2000 random points per band, seed 1.
+
+![Coarsening displacement](img/coarsening_latitude.png)
+
+## Cost (SYNTHETIC ledgers, timings from one machine)
+
+![Scaling](img/scaling.png)
+
+Scripts: `scripts/figures/make_figures.py` and `scripts/figures/make_more_figures.py`. Data behind the measurement figures is in `docs/data/*.json`.

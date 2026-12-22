@@ -1,6 +1,6 @@
 # Worked examples
 
-Outputs below were captured from real runs on the SYNTHETIC/ILLUSTRATIVE files in `examples/`.
+Outputs below were captured from real runs on the SYNTHETIC/ILLUSTRATIVE files in `examples/`. The scripts `examples/01_publish_verify.py`, `02_tamper_demo.py` and `03_redact_and_coarsen.py` run each scenario end to end and are executed by the test suite.
 
 ## Publish, verify, build the site
 
@@ -18,25 +18,43 @@ Built site: out/site/index.html
 
 ## Detect a tampered entry
 
-Edit any field in `out/ledger/entries/000000.json` (here, the redaction list) and verify again:
-
-```text
-VERIFY FAILED (000000.json): Entry hash mismatch in 000000.json.
+```bash
+uv run python examples/02_tamper_demo.py
 ```
 
-The command exits with code 1. The verifier names the first failing entry, as in the [timeline figure](gallery.md).
+```text
+before: True
+after:  False 000002.json
+```
+
+On the command line the same edit gives exit code 1 and a message beginning `VERIFY FAILED (000002.json): Corrupted entry 000002.json: ...content_hash does not match assessment contents`, because `koinon-schema` rejects an assessment whose content no longer matches its hash while the entry is being parsed. If you edit only the entry's own fields (for example the redaction list), the message is `Entry hash mismatch`. The [timeline figure](gallery.md) shows how the verifier stops at the first failure, and [notebook 2](book/02_tamper_detection.ipynb) runs a 72-case campaign.
+
+## Redact and coarsen
+
+```bash
+uv run python examples/03_redact_and_coarsen.py
+```
+
+```text
+labels: ['withheld_result:private']
+withheld value present: False
+coarsened: 45.522523 -122.675676 1000.0 ['coarsened_location:1000.0m']
+```
 
 ## Python API
 
-```python
+```python example
+import tempfile
 from pathlib import Path
-from open_ledger.ledger import publish_assessments, verify_ledger
+from open_ledger import verify_ledger
+import sys
 
-publish_assessments(Path("out/ledger"), assessments)  # list of koinon_schema.Assessment
-result = verify_ledger(Path("out/ledger"))
+sys.path.insert(0, "scripts/figures")
+import campaigns
+
+d = campaigns.make_ledger(3)
+result = verify_ledger(d)
 print(result.ok, result.entries_checked, result.failed_entry)
 ```
 
-## Redaction
-
-`open-ledger publish ... --withhold-results KEY` drops result keys before publishing and records only the label `withheld_result:KEY`, never the value. See [Redaction](redact.md).
+`VerifyResult(ok=True, entries_checked=3, error=None, failed_entry=None)`.

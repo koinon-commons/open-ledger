@@ -1,20 +1,84 @@
 site_name: open-ledger
 site_description: Append-only hash-chained publication ledger and static site generator.
+site_url: https://koinon-commons.github.io/open-ledger/
 repo_url: https://github.com/koinon-commons/open-ledger
 docs_dir: docs
 theme:
   name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+markdown_extensions:
+  - admonition
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.snippets:
+      base_path: ["."]
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+extra_javascript:
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+plugins:
+  - search
+  - mkdocs-jupyter:
+      execute: false
+      include_source: true
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: numpy
+            show_root_heading: true
+            show_source: false
+            members_order: source
 nav:
   - Home: index.md
+  - Getting started: getting-started.md
+  - Tutorial book:
+      - book/index.md
+      - 1. First ledger: book/01_first_ledger.ipynb
+      - 2. Tamper detection: book/02_tamper_detection.ipynb
+      - 3. Redaction: book/03_redaction.ipynb
+      - 4. Static site: book/04_static_site.ipynb
+      - 5. Provenance banners: book/05_provenance_banners.ipynb
+      - 6. Cost: book/06_cost.ipynb
   - Gallery: gallery.md
-  - Theory: theory.md
+  - Theory:
+      - theory/index.md
+      - Hash chain: theory/hash_chain.md
+      - Canonical JSON: theory/canonical_json.md
+      - Tamper evidence: theory/tamper_evidence.md
+      - Redaction: theory/redaction.md
+      - Provenance: theory/provenance.md
+      - References: theory/references.md
+  - How-to:
+      - howto/index.md
+      - Publish a subset: howto/publish_subset.md
+      - Withhold results: howto/withhold.md
+      - Coarsen a location: howto/coarsen.md
+      - Verify in CI: howto/ci_verify.md
+      - Anchor the head hash: howto/anchor_head.md
+      - Publish the site: howto/host_site.md
+  - API reference:
+      - reference.md
+      - ledger: ledger.md
+      - redact: redact.md
+      - site: site.md
+      - cli: cli.md
   - Worked examples: examples.md
-  - Modules:
-      - Ledger: ledger.md
-      - Redaction: redact.md
-      - Site: site.md
-      - CLI: cli.md
+  - Architecture: architecture.md
+  - File formats: formats.md
+  - Limitations: limitations.md
+  - FAQ: faq.md
+  - Glossary: glossary.md
   - Methods: METHODS.md
-  - Decisions: DECISIONS.md
   - Dependencies: DEPENDENCIES.md
-  - Needs sources: NEEDS_SOURCES.md
+  - Sources: NEEDS_SOURCES.md
+  - Changelog: changelog.md

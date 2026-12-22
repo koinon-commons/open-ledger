@@ -1,9 +1,8 @@
-# Module open_ledger.ledger
+# open_ledger.ledger
 
-Purpose: append selected assessments as numbered JSON entries (`entries/000000.json`, ...) with `head.json`, and verify the chain.
+Append the chosen assessments as numbered JSON entries (`entries/000000.json`, ...) with a `head.json` pointer, load them back, and verify the chain. See [File formats](formats.md) and [Hash chain](theory/hash_chain.md).
 
-Inputs: a ledger directory and a non-empty list of `Assessment`. Empty selection raises `ValueError`.
-Outputs: `LedgerEntry` list; `verify_ledger` returns `VerifyResult` naming the first failing entry.
+Inputs: a ledger directory and a non-empty list of `Assessment`. An empty selection raises `ValueError`. Outputs: `LedgerEntry` lists, and a `VerifyResult` that names the first failing entry.
 
 ```python example
 import tempfile
@@ -25,3 +24,14 @@ d = Path(tempfile.mkdtemp()) / "ledger"
 publish_assessments(d, [a])
 assert verify_ledger(d).ok
 ```
+
+## Reference
+
+::: open_ledger.ledger
+    options:
+      members:
+        - LedgerEntry
+        - VerifyResult
+        - publish_assessments
+        - load_entries
+        - verify_ledger
