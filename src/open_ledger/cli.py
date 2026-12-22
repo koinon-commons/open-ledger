@@ -15,6 +15,20 @@ from open_ledger.site import build_site
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run the ``open-ledger`` command line interface.
+
+    Subcommands are ``publish``, ``verify`` and ``site``.
+
+    Parameters
+    ----------
+    argv : list of str, optional
+        Arguments excluding the program name; defaults to ``sys.argv[1:]``.
+
+    Returns
+    -------
+    int
+        Exit code: 0 on success, 1 if verification fails, 2 if no ``--ids`` match the source.
+    """
     parser = argparse.ArgumentParser(prog="open-ledger", description="Koinon publication ledger.")
     sub = parser.add_subparsers(dest="command", required=True)
 

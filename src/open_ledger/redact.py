@@ -6,7 +6,30 @@ from koinon_schema import Assessment, Location
 
 
 def coarsen_location(location: Location, target_precision_m: float) -> tuple[Location, list[str]]:
-    """Coarsen a Location to target_precision_m without recording original coordinates."""
+    """Coarsen a Location to target_precision_m without recording original coordinates.
+
+    Latitude and longitude are snapped to a grid of ``target_precision_m / 111000`` degrees.
+    That step is exact in metres for latitude only; longitude cells shrink by ``cos(latitude)``
+    toward the poles, so the east-west grid is finer than requested away from the equator.
+
+    Parameters
+    ----------
+    location : Location
+        Location to coarsen.
+    target_precision_m : float
+        Requested grid size in metres. Must be positive.
+
+    Returns
+    -------
+    tuple of (Location, list of str)
+        The coarsened location (``precision_m`` raised to at least the target) and the label
+        ``coarsened_location:<target>m``. The original coordinates are not recorded.
+
+    Raises
+    ------
+    ValueError
+        If ``target_precision_m`` is not positive.
+    """
     if target_precision_m <= 0:
         raise ValueError("target_precision_m must be positive.")
     deg_step = target_precision_m / 111_000.0
@@ -29,7 +52,30 @@ def redact_assessment(
     withhold_inputs: list[str] | None = None,
     strip_source_notes: bool = True,
 ) -> tuple[Assessment, list[str]]:
-    """Return a redacted copy of an Assessment and redaction labels (no original values)."""
+    """Return a redacted copy of an Assessment and redaction labels (no original values).
+
+    Parameters
+    ----------
+    assessment : Assessment
+        Source assessment; it is not modified.
+    withhold_results : list of str, optional
+        Result keys to drop. Keys not present are ignored.
+    withhold_inputs : list of str, optional
+        Input keys to drop. Keys not present are ignored.
+    strip_source_notes : bool, default True
+        Remove free-text ``source_note`` from remaining results.
+
+    Returns
+    -------
+    tuple of (Assessment, list of str)
+        A new assessment (its content hash is recomputed) and labels such as
+        ``withheld_result:KEY``, ``withheld_input:KEY`` and ``stripped_source_note:KEY``.
+
+    Raises
+    ------
+    ValueError
+        If nothing would remain of both inputs and results.
+    """
     redactions: list[str] = []
     new_inputs = dict(assessment.inputs)
     for key in withhold_inputs or []:

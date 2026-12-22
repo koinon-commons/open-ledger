@@ -31,6 +31,7 @@ th { background: #f0f4f8; }
 
 
 def _banner_html(prov: Provenance) -> str:
+    """Return the warning banner HTML for ``prov``, or an empty string if none is needed."""
     if not requires_banner(prov):
         return ""
     return (
@@ -42,7 +43,25 @@ def _banner_html(prov: Provenance) -> str:
 
 
 def build_site(ledger_dir: Path, out_dir: Path) -> Path:
-    """Render the ledger as a static offline HTML site."""
+    """Render the ledger as a static offline HTML site.
+
+    Writes ``index.html`` plus one ``entries/NNNNNN.html`` per entry. All text from entries is
+    HTML-escaped. A provenance banner is added to any entry whose overall provenance requires
+    one and to the index if the combined provenance does. The site does not re-verify the
+    chain; run :func:`open_ledger.ledger.verify_ledger` first.
+
+    Parameters
+    ----------
+    ledger_dir : Path
+        Ledger directory to read.
+    out_dir : Path
+        Output directory, created if needed.
+
+    Returns
+    -------
+    Path
+        Path of the written ``index.html``.
+    """
     entries = load_entries(ledger_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     e_dir = out_dir / "entries"

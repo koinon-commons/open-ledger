@@ -14,11 +14,37 @@ from pydantic import BaseModel, Field
 
 
 def _canonical(payload: dict[str, Any]) -> str:
+    """Serialise ``payload`` to canonical JSON (sorted keys, compact, ASCII-escaped)."""
     return json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
 
 
 class LedgerEntry(BaseModel):
-    """Single immutable entry in the append-only ledger."""
+    """Single immutable entry in the append-only ledger.
+
+    An entry binds one ``koinon_schema.Assessment`` to its position in the chain. The
+    ``entry_hash`` is the SHA-256 of the canonical JSON of every other field, so it covers
+    ``prev_hash`` and therefore the whole history before it.
+
+    Attributes
+    ----------
+    index : int
+        Zero-based position in the chain; also the file stem (``entries/000000.json``).
+    timestamp : datetime
+        Time the entry was appended (UTC). This is when it was published, not when the
+        assessment was computed.
+    prev_hash : str
+        ``entry_hash`` of the previous entry, or the literal ``"GENESIS"`` for index 0.
+    assessment_hash : str
+        The assessment's own ``content_hash``, stored so the entry can be checked against it.
+    assessment : Assessment
+        The (possibly redacted) assessment being published.
+    redactions : list of str
+        Labels of redactions applied before publication. Labels never contain original values.
+    signature_status : str
+        ``"unsigned"`` or ``"signed-stub:<key id>"``. Signing is a stub: no signature is made.
+    entry_hash : str
+        Hex SHA-256 of the canonical JSON of all other fields. Empty until computed.
+    """
 
     index: int = Field(ge=0)
     timestamp: datetime
@@ -30,13 +56,33 @@ class LedgerEntry(BaseModel):
     entry_hash: str = ""
 
     def compute_entry_hash(self) -> str:
+        """Return the hex SHA-256 of the canonical JSON of every field except ``entry_hash``.
+
+        Returns
+        -------
+        str
+            64-character lowercase hex digest. Canonical JSON uses sorted keys, compact
+            separators and ASCII escaping, so equal content always yields the same digest.
+        """
         data = self.model_dump(mode="json", exclude={"entry_hash"})
         return hashlib.sha256(_canonical(data).encode("utf-8")).hexdigest()
 
 
 @dataclass(frozen=True)
 class VerifyResult:
-    """Verification outcome for an open-ledger directory."""
+    """Verification outcome for an open-ledger directory.
+
+    Attributes
+    ----------
+    ok : bool
+        True only if every check passed.
+    entries_checked : int
+        Number of entries verified before the first failure (all of them when ``ok``).
+    error : str or None
+        Human-readable reason for the first failure; ``None`` when ``ok``.
+    failed_entry : str or None
+        File name of the first failing entry (for example ``"000002.json"``), if one applies.
+    """
 
     ok: bool
     entries_checked: int
@@ -45,10 +91,12 @@ class VerifyResult:
 
 
 def _entry_filename(index: int) -> str:
+    """Return the zero-padded file name for entry ``index``."""
     return f"{index:06d}.json"
 
 
 def _read_head(ledger_dir: Path) -> tuple[int, str]:
+    """Return ``(count, head_hash)`` from ``head.json``, or ``(0, "GENESIS")`` if absent."""
     head_path = ledger_dir / "head.json"
     if not head_path.exists():
         return 0, "GENESIS"
@@ -62,7 +110,29 @@ def publish_assessments(
     redactions_by_id: dict[str, list[str]] | None = None,
     signing_key_id: str | None = None,
 ) -> list[LedgerEntry]:
-    """Append selected assessments to the ledger. Refuses empty selection."""
+    """Append selected assessments to the ledger. Refuses empty selection.
+
+    Parameters
+    ----------
+    ledger_dir : Path
+        Ledger directory. ``entries/`` and ``head.json`` are created if missing.
+    assessments : list of Assessment
+        Records to publish, in order. Must be non-empty and already redacted if needed.
+    redactions_by_id : dict of str to list of str, optional
+        Redaction labels per ``building_id``, stored on the entry. Labels only, never values.
+    signing_key_id : str, optional
+        Recorded as ``signed-stub:<id>``. No signature is produced.
+
+    Returns
+    -------
+    list of LedgerEntry
+        The entries created, in index order.
+
+    Raises
+    ------
+    ValueError
+        If ``assessments`` is empty.
+    """
     if not assessments:
         raise ValueError("publish requires at least one named assessment record.")
 
@@ -97,7 +167,19 @@ def publish_assessments(
 
 
 def load_entries(ledger_dir: Path) -> list[LedgerEntry]:
-    """Load all ledger entries in index order."""
+    """Load all ledger entries in index order.
+
+    Parameters
+    ----------
+    ledger_dir : Path
+        Ledger directory.
+
+    Returns
+    -------
+    list of LedgerEntry
+        Parsed entries sorted by file name; empty if ``entries/`` does not exist. Hashes are
+        not checked here; use :func:`verify_ledger`. A malformed file raises a pydantic error.
+    """
     entries_dir = ledger_dir / "entries"
     if not entries_dir.exists():
         return []
@@ -106,7 +188,20 @@ def load_entries(ledger_dir: Path) -> list[LedgerEntry]:
 
 
 def verify_ledger(ledger_dir: Path) -> VerifyResult:
-    """Verify hash chain, indices, and head pointer; report first broken link."""
+    """Verify hash chain, indices, and head pointer; report first broken link.
+
+    Parameters
+    ----------
+    ledger_dir : Path
+        Ledger directory containing ``head.json`` and ``entries/``.
+
+    Returns
+    -------
+    VerifyResult
+        ``ok=True`` if the head count matches the file count and, for every entry in order,
+        the index, ``prev_hash`` link, ``assessment_hash`` and ``entry_hash`` all check out and
+        the last hash equals ``head_hash``. Otherwise ``ok=False`` with the first failure.
+    """
     head_path = ledger_dir / "head.json"
     entries_dir = ledger_dir / "entries"
     if not head_path.exists() or not entries_dir.exists():
