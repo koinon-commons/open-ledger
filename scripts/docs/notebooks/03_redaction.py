@@ -63,10 +63,10 @@ for r in rows:
     print(f"{r['lat']:>3}  {r['ns_max']:>9.1f}  {r['ew_max']:>9.1f}  {r['ew_p50']:>11.1f}")
 
 # %% [markdown]
-# ![Coarsening displacement vs latitude](../img/coarsening_latitude.png)
+# ![Coarsening displacement vs latitude](../../img/coarsening_latitude.png)
 #
 # For a 1000 m target the north-south displacement never exceeds 500 m (half the cell) at any
 # latitude. East-west displacement shrinks with `cos(latitude)`: at 80 degrees the cells are
 # about a sixth as wide in metres. The `precision_m` field written to the output location
 # still says 1000 m. That is a limitation of the current implementation, recorded in
-# [Limitations](../limitations.md).
+# [Limitations](../../limitations/).

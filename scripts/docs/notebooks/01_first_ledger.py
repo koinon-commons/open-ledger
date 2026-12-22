@@ -61,4 +61,4 @@ print(result)
 
 # %% [markdown]
 # `VerifyResult.ok` is `True` and `entries_checked` is 2. `verify_ledger` reads files only; it
-# needs no network and no key. Next: [tampering](02_tamper_detection.ipynb).
+# needs no network and no key. Next: [tampering](../02_tamper_detection/).

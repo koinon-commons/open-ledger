@@ -48,7 +48,7 @@ print("rejected:", sum(c["detected"] for c in cells))
 print("accepted:", [c for c in cells if not c["detected"]])
 
 # %% [markdown]
-# ![Tamper campaign](../img/tamper_campaign.png)
+# ![Tamper campaign](../../img/tamper_campaign.png)
 #
 # For most edits the verifier names the edited entry. One exception is worth knowing: when
 # an entry file is deleted, the count in `head.json` no longer matches the number of files and
@@ -74,7 +74,7 @@ for r in campaigns.known_limit_experiments(6):
 # %% [markdown]
 # Both pass `verify`. The defence is outside the package: publish the head hash (the
 # `head_hash` in `head.json`) somewhere the ledger operator cannot rewrite, and compare it to
-# the head of any copy you receive. See [How to anchor the head hash](../howto/anchor_head.md).
+# the head of any copy you receive. See [How to anchor the head hash](../../howto/anchor_head/).
 
 # %%
 head = json.loads((d / "head.json").read_text(encoding="utf-8"))

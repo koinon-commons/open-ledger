@@ -15,7 +15,7 @@ for r in doc["rows"]:
     print(f"{r['n']:>6}  {r['publish_s']:>9.3f}  {r['verify_s']:>8.3f}  {r['bytes'] / 1024:>6.0f}")
 
 # %% [markdown]
-# ![Scaling](../img/scaling.png)
+# ![Scaling](../../img/scaling.png)
 
 # %%
 for r in doc["rows"]:
