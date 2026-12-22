@@ -9,9 +9,17 @@
 - `CITATION.cff` and `SECURITY.md`.
 - GitHub Actions workflows for CI (`ci.yml`) and the documentation site (`docs.yml`).
 - `mkdocs.yml` for the documentation site; `mkdocs-material` is CI-only and recorded in `docs/DEPENDENCIES.md`.
+- Documentation book: 6 executed tutorial notebooks, 6 theory pages with references, 6 how-to guides, API reference generated from docstrings (mkdocstrings), architecture, file formats, FAQ, glossary and limitations pages.
+- Measurement figures from real runs (tamper campaign, avalanche, coarsening vs latitude, cost) with data in `docs/data/`; experiments in `scripts/figures/campaigns.py`.
+- Numpy-style docstrings for every public and private function and class.
+- Runnable example scripts in `examples/` and tests for CLI exit codes, site escaping and banners, redaction, coarsening, the tamper campaign, examples, docstrings and documentation structure.
 
 ### Changed
-- None.
+- Docs workflow builds with mkdocstrings and mkdocs-jupyter and also runs on pull requests (deploy only on main).
+- README restructured with package layout, documentation index, measured verification results and reproduction steps.
+
+### Removed
+- Process documents `GATE_REPORT.md` and `docs/DECISIONS.md` from the current tree (history keeps them).
 
 ### Fixed
 - None.
