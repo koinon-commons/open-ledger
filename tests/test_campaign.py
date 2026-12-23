@@ -22,6 +22,20 @@ def test_in_place_edits_name_the_edited_entry() -> None:
             assert c["failed_entry"] == f"{c['entry']:06d}.json", c
 
 
+def test_deleted_entry_is_reported_at_the_deleted_file() -> None:
+    res = campaigns.tamper_campaign(4)
+    deleted = [c for c in res["cells"] if c["mutation"] == "delete entry file"]
+    assert len(deleted) == 4
+    for c in deleted:
+        assert c["failed_entry"] == f"{c['entry']:06d}.json", c
+
+
+def test_forged_append_is_reported_at_the_unexpected_file() -> None:
+    res = campaigns.tamper_campaign(4)
+    (c,) = [c for c in res["cells"] if c["mutation"] == "append forged entry"]
+    assert c["failed_entry"] == "000004.json", c
+
+
 def test_known_limits_pass_verification_and_change_head() -> None:
     for r in campaigns.known_limit_experiments(4):
         assert r["verify_ok"] is True, r

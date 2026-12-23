@@ -52,3 +52,62 @@ def test_redact_removes_original_value(tmp_path: Path) -> None:
             data = p.read_bytes()
             assert b"SECRET_NOTE_VALUE" not in data
             assert b"999.0" not in data
+
+
+def _four(tmp_path: Path) -> Path:
+    ledger = tmp_path / "ledger"
+    publish_assessments(ledger, [_sample_assessment(f"B{i}") for i in range(4)])
+    return ledger
+
+
+def test_verify_names_deleted_first_entry(tmp_path: Path) -> None:
+    ledger = _four(tmp_path)
+    (ledger / "entries" / "000000.json").unlink()
+    res = verify_ledger(ledger)
+    assert not res.ok
+    assert res.failed_entry == "000000.json"
+    assert "count mismatch" in (res.error or "")
+    assert "000000.json" in (res.error or "")
+
+
+def test_verify_names_deleted_middle_entry_not_last_file(tmp_path: Path) -> None:
+    ledger = _four(tmp_path)
+    (ledger / "entries" / "000001.json").unlink()
+    res = verify_ledger(ledger)
+    assert not res.ok
+    assert res.failed_entry == "000001.json"  # previously reported 000003.json
+
+
+def test_verify_names_deleted_last_entry(tmp_path: Path) -> None:
+    ledger = _four(tmp_path)
+    (ledger / "entries" / "000003.json").unlink()
+    res = verify_ledger(ledger)
+    assert not res.ok
+    assert res.failed_entry == "000003.json"
+
+
+def test_verify_names_first_of_several_deleted_entries(tmp_path: Path) -> None:
+    ledger = _four(tmp_path)
+    (ledger / "entries" / "000002.json").unlink()
+    (ledger / "entries" / "000001.json").unlink()
+    res = verify_ledger(ledger)
+    assert not res.ok
+    assert res.failed_entry == "000001.json"
+
+
+def test_verify_names_unexpected_extra_file(tmp_path: Path) -> None:
+    ledger = _four(tmp_path)
+    src = ledger / "entries" / "000003.json"
+    (ledger / "entries" / "000004.json").write_bytes(src.read_bytes())
+    res = verify_ledger(ledger)
+    assert not res.ok
+    assert res.failed_entry == "000004.json"
+    assert "unexpected" in (res.error or "")
+
+
+def test_verify_still_fails_when_a_file_is_replaced_by_a_misnamed_one(tmp_path: Path) -> None:
+    ledger = _four(tmp_path)
+    (ledger / "entries" / "000002.json").rename(ledger / "entries" / "renamed.json")
+    res = verify_ledger(ledger)
+    assert not res.ok
+    assert res.failed_entry == "000002.json"

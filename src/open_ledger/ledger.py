@@ -218,13 +218,24 @@ def verify_ledger(ledger_dir: Path) -> VerifyResult:
 
     actual_files = sorted(entries_dir.glob("*.json"))
     if len(actual_files) != expected_count:
+        present = {f.name for f in actual_files}
+        expected_names = [_entry_filename(i) for i in range(expected_count)]
+        missing = [n for n in expected_names if n not in present]
+        extra = sorted(present - set(expected_names))
+        culprit = missing[0] if missing else (extra[0] if extra else None)
+        where = ""
+        if missing:
+            where = f" First missing entry: {missing[0]}."
+        elif extra:
+            where = f" First unexpected file: {extra[0]}."
         return VerifyResult(
             ok=False,
             entries_checked=0,
             error=(
-                f"Entry count mismatch: head expects {expected_count}, found {len(actual_files)}."
+                f"Entry count mismatch: head expects {expected_count}, "
+                f"found {len(actual_files)}.{where}"
             ),
-            failed_entry=_entry_filename(min(len(actual_files), max(0, expected_count - 1))),
+            failed_entry=culprit,
         )
 
     expected_prev = "GENESIS"
