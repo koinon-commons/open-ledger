@@ -2,15 +2,21 @@
 
 from __future__ import annotations
 
+import math
+
 from koinon_schema import Assessment, Location
 
 
 def coarsen_location(location: Location, target_precision_m: float) -> tuple[Location, list[str]]:
     """Coarsen a Location to target_precision_m without recording original coordinates.
 
-    Latitude and longitude are snapped to a grid of ``target_precision_m / 111000`` degrees.
-    That step is exact in metres for latitude only; longitude cells shrink by ``cos(latitude)``
-    toward the poles, so the east-west grid is finer than requested away from the equator.
+    Latitude is snapped to a grid of ``target_precision_m / 111000`` degrees. The longitude
+    step is that value divided by ``cos(phi_edge)``, where ``phi_edge`` is the edge of the
+    snapped latitude band that lies closest to the nearest pole. A degree of longitude is
+    shortest there, so every east-west cell in the band is at least ``target_precision_m``
+    wide in metres (equal at ``phi_edge``, wider toward the equator). Where the longitude
+    step would reach 360 degrees (bands that touch or lie very near a pole) the cell is the
+    whole circle of latitude and longitude is set to 0.
 
     Parameters
     ----------
@@ -29,17 +35,27 @@ def coarsen_location(location: Location, target_precision_m: float) -> tuple[Loc
     ------
     ValueError
         If ``target_precision_m`` is not positive.
+
+    Notes
+    -----
+    The 111 000 m per degree constant is an approximation of one degree of latitude on a
+    sphere. Output coordinates are rounded to six decimals (about 0.1 m).
     """
     if target_precision_m <= 0:
         raise ValueError("target_precision_m must be positive.")
-    deg_step = target_precision_m / 111_000.0
-    lat = round(location.latitude / deg_step) * deg_step
-    lon = round(location.longitude / deg_step) * deg_step
-    lat = max(-90.0, min(90.0, round(lat, 6)))
-    lon = max(-180.0, min(180.0, round(lon, 6)))
+    lat_step = target_precision_m / 111_000.0
+    lat = max(-90.0, min(90.0, round(location.latitude / lat_step) * lat_step))
+    edge = min(90.0, abs(lat) + lat_step / 2.0)
+    cos_edge = math.cos(math.radians(edge))
+    lon_step = lat_step / cos_edge if cos_edge > 1e-12 else math.inf
+    if lon_step >= 360.0:
+        lon = 0.0
+    else:
+        lon = round(location.longitude / lon_step) * lon_step
+        lon = (lon + 180.0) % 360.0 - 180.0
     coarsened = Location(
-        latitude=lat,
-        longitude=lon,
+        latitude=round(lat, 6),
+        longitude=round(lon, 6),
         precision_m=max(location.precision_m, target_precision_m),
         provenance=location.provenance,
     )

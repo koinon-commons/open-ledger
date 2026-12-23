@@ -1,6 +1,7 @@
 """Extra tests for redaction and location coarsening."""
 
 import math
+import random
 from datetime import UTC, datetime
 
 import pytest
@@ -80,13 +81,89 @@ def test_coarsen_north_south_error_at_most_half_step() -> None:
         assert abs(out.latitude - lat) <= step_deg / 2 + 1e-6
 
 
-def test_coarsen_east_west_metres_scale_with_cos_latitude() -> None:
-    """Documented limitation: the longitude grid is in degrees, so metres shrink with cos(lat)."""
-    step_deg = 1000.0 / 111_000.0
-    lat = 60.0
-    worst_deg = step_deg / 2
-    worst_m = worst_deg * 111_000.0 * math.cos(math.radians(lat))
-    assert worst_m < 0.51 * 500.0  # about 250 m, half of the 500 m grid half-step
+def _dist_m(lat1: float, lon1: float, lat2: float, lon2: float) -> tuple[float, float]:
+    """North-south and east-west displacement in metres on a 6371 km sphere (mid-latitude)."""
+    r = 6_371_000.0
+    dn = math.radians(lat2 - lat1) * r
+    de = math.radians(lon2 - lon1) * r * math.cos(math.radians((lat1 + lat2) / 2))
+    return abs(dn), abs(de)
+
+
+@pytest.mark.parametrize("lat", [0.0, 30.0, 60.0, 80.0, -80.0, 85.0])
+def test_coarsen_east_west_displacement_matches_request_at_any_latitude(lat: float) -> None:
+    rng = random.Random(7)
+    target = 1000.0
+    worst_ns = worst_ew = 0.0
+    for _ in range(500):
+        loc = Location(latitude=lat + rng.uniform(-0.3, 0.3), longitude=rng.uniform(-100, 100))
+        out, _ = coarsen_location(loc, target)
+        dn, de = _dist_m(loc.latitude, loc.longitude, out.latitude, out.longitude)
+        worst_ns, worst_ew = max(worst_ns, dn), max(worst_ew, de)
+    # Half a cell is the largest possible displacement; allow rounding and sphere slack.
+    assert worst_ns <= target / 2 * 1.02
+    assert worst_ew <= target / 2 * 1.02
+    # The grid is not finer than requested: displacements approach half a cell.
+    assert worst_ew >= target / 2 * 0.8
+
+
+def test_coarsen_at_80_degrees_east_west_cell_is_about_the_target() -> None:
+    target = 1000.0
+    lat_step = target / 111_000.0
+    lons = sorted(
+        {
+            coarsen_location(Location(latitude=80.0, longitude=10.0 + i * 1e-4), target)[
+                0
+            ].longitude
+            for i in range(0, 1000)
+        }
+    )
+    assert len(lons) >= 2
+    gap = lons[1] - lons[0]
+    metres = gap * 111_000.0 * math.cos(math.radians(80.0))
+    assert 990.0 <= metres <= 1000.0 / math.cos(math.radians(80.0 + lat_step)) * 1.0 + 1.0
+    assert metres > 0.95 * target  # the old grid gave about 174 m here
+
+
+def test_coarsen_precision_m_is_a_lower_bound_on_cell_width() -> None:
+    """precision_m is the grid size; no east-west cell is narrower than it."""
+    target = 5000.0
+    for lat in (0.0, 45.0, 70.0, 80.0, 88.0):
+        lons = sorted(
+            {
+                coarsen_location(Location(latitude=lat, longitude=-50.0 + i * 0.001), target)[
+                    0
+                ].longitude
+                for i in range(0, 20000)
+            }
+        )
+        lat_c = coarsen_location(Location(latitude=lat, longitude=0.0), target)[0].latitude
+        width_m = min(b - a for a, b in zip(lons, lons[1:], strict=False)) * 111_000.0
+        # Narrowest point of the cell is at the pole-ward edge, which is where the step is set.
+        assert width_m * math.cos(math.radians(abs(lat_c))) >= target * 0.99 - 1.0
+
+
+def test_coarsen_is_deterministic_and_idempotent() -> None:
+    loc = Location(latitude=80.1234, longitude=33.3333)
+    once, _ = coarsen_location(loc, 1000.0)
+    twice, _ = coarsen_location(once, 1000.0)
+    again, _ = coarsen_location(loc, 1000.0)
+    assert (once.latitude, once.longitude) == (again.latitude, again.longitude)
+    assert abs(twice.latitude - once.latitude) < 1e-5
+    assert abs(twice.longitude - once.longitude) < 1e-4
+
+
+@pytest.mark.parametrize("lat", [90.0, -90.0, 89.999, -89.999])
+def test_coarsen_poles_collapse_longitude_without_error(lat: float) -> None:
+    out, _ = coarsen_location(Location(latitude=lat, longitude=123.0), 1000.0)
+    assert -90.0 <= out.latitude <= 90.0
+    assert out.longitude == 0.0
+    assert math.isfinite(out.latitude)
+
+
+def test_coarsen_longitude_wraps_at_antimeridian() -> None:
+    out, _ = coarsen_location(Location(latitude=0.0, longitude=180.0), 1000.0)
+    assert -180.0 <= out.longitude <= 180.0
+    assert abs(abs(out.longitude) - 180.0) < 0.01
 
 
 def test_coarsen_clamps_to_valid_range() -> None:
