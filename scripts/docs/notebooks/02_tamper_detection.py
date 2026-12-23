@@ -50,9 +50,9 @@ print("accepted:", [c for c in cells if not c["detected"]])
 # %% [markdown]
 # ![Tamper campaign](../../img/tamper_campaign.png)
 #
-# For most edits the verifier names the edited entry. One exception is worth knowing: when
-# an entry file is deleted, the count in `head.json` no longer matches the number of files and
-# the verifier reports the *end of the range* rather than the missing file.
+# The verifier names the edited entry. For a deleted entry file the count in `head.json` no
+# longer matches the number of files, and the verifier names the first missing file (before
+# v0.1.1 it named the last file in the range instead).
 
 # %%
 deleted = [c for c in cells if c["mutation"] == "delete entry file"]

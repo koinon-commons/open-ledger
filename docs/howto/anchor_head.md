@@ -39,4 +39,4 @@ def matches_anchor(ledger: Path, anchor: dict) -> bool:
 assert matches_anchor(d, published)
 ```
 
-The [tamper notebook](../book/02_tamper_detection.ipynb) shows a rollback and a full rewrite that both pass `verify` but fail this comparison. When you append later, anchor again; an old anchor is a prefix check (the first `count` entries of the new ledger must hash to the old `head_hash`), which the package does not provide a function for.
+The [tamper notebook](../book/02_tamper_detection.ipynb) shows a rollback and a full rewrite that both pass `verify` but fail this comparison. The `open-ledger` CLI has no `--anchor` option; `verify` only checks the ledger against itself, so the comparison above is yours to do. When you append later, anchor again; an old anchor is a prefix check (the first `count` entries of the new ledger must hash to the old `head_hash`), which the package does not provide a function for.

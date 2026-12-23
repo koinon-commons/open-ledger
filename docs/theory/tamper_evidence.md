@@ -21,7 +21,7 @@ So the ledger is internally consistent: no entry was changed, removed, reordered
 
 *Figure. Green: rejected. Cell text: the entry the verifier named. Data: `docs/data/tamper_campaign.json`.*
 
-All 72 cases were rejected. In 66 of them the verifier named the edited (or deleted) entry. The other 6 are count mismatches: for the 5 deleted entries before the last it names the last file in the range, and for the forged append it names the last real entry, because the count check fails before any link is walked. That is a reporting quirk, not a miss.
+All 72 cases were rejected and in every one the verifier named the affected file. A deleted entry file is named by the first missing file, and the forged append by the unexpected file (`000006.json`). Before v0.1.1 the count check named the last file in the range for the deletions before the last entry, and the last real entry for the forged append.
 
 ## What it does not establish
 

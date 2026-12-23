@@ -38,7 +38,7 @@ uv run python examples/03_redact_and_coarsen.py
 ```text
 labels: ['withheld_result:private']
 withheld value present: False
-coarsened: 45.522523 -122.675676 1000.0 ['coarsened_location:1000.0m']
+coarsened: 45.522523 -122.679547 1000.0 ['coarsened_location:1000.0m']
 ```
 
 ## Python API

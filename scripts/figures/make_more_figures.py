@@ -219,7 +219,7 @@ def fig_coarsening() -> None:
     ax.set_xlabel("latitude (degrees)")
     ax.set_ylabel("displacement by coarsen_location (m)")
     ax.set_title(
-        "target_precision_m = 1000: east-west cells shrink with cos(latitude)",
+        "target_precision_m = 1000: both axes stay within half a cell at every latitude",
         loc="left",
         fontsize=9,
     )

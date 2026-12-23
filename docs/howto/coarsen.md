@@ -12,6 +12,6 @@ assert coarse.precision_m == 1000.0
 assert abs(coarse.latitude - loc.latitude) <= 500 / 111_000 + 1e-6
 ```
 
-The grid step is `target / 111000` degrees in both axes. North-south the result is within half a target of the original. East-west it is within half a target times `cos(latitude)` of the original, so the effective east-west cell is smaller than requested away from the equator. See [Redaction and coarsening](../theory/redaction.md) for measured numbers.
+The latitude step is `target / 111000` degrees. The longitude step is that value divided by `cos(latitude)`, taken at the pole-ward edge of the snapped latitude band, so the east-west cell is also about `target` metres wide at any latitude. Both displacements are within half a target of the original. In bands that reach a pole the cell is the whole ring and longitude becomes 0. Before v0.1.1 the longitude step was not scaled and east-west cells were narrower than requested away from the equator. See [Redaction and coarsening](../theory/redaction.md) for measured numbers.
 
-The returned `Location` has `precision_m = max(original, target)`. `coarsen_location` returns a location; putting it into an `Assessment` is up to your own pipeline, since `open-ledger` itself does not read a location from the assessment.
+The returned `Location` has `precision_m = max(original, target)`, which is now a lower bound on the cell size in both directions. `coarsen_location` returns a location; putting it into an `Assessment` is up to your own pipeline, since `open-ledger` itself does not read a location from the assessment.

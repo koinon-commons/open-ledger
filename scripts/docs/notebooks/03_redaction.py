@@ -51,7 +51,7 @@ print(verify_ledger(ledger).ok)
 #
 # ## Location coarsening
 #
-# `coarsen_location` snaps latitude and longitude to a grid of `target / 111000` degrees. We
+# `coarsen_location` snaps latitude to a grid of `target / 111000` degrees and longitude to a grid of the same step divided by `cos(latitude)`. We
 # measure what that does to real displacement, using random SYNTHETIC points.
 
 # %%
@@ -66,7 +66,8 @@ for r in rows:
 # ![Coarsening displacement vs latitude](../../img/coarsening_latitude.png)
 #
 # For a 1000 m target the north-south displacement never exceeds 500 m (half the cell) at any
-# latitude. East-west displacement shrinks with `cos(latitude)`: at 80 degrees the cells are
-# about a sixth as wide in metres. The `precision_m` field written to the output location
-# still says 1000 m. That is a limitation of the current implementation, recorded in
-# [Limitations](../../limitations/).
+# latitude. Since v0.1.1 the east-west step is scaled by `1 / cos(latitude)`, so east-west
+# displacement also stays at about half a cell (maximum about 501 m, the excess being
+# sphere-geometry and rounding slack). Before v0.1.1 it shrank to about
+# 90 m at 80 degrees. The `precision_m` written to the output location (1000 m) is now a
+# lower bound on the cell size in both directions. See [Limitations](../../limitations/).

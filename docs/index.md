@@ -25,6 +25,6 @@ It is deliberately small: about 480 lines of Python, no network, no database, no
 | 72 of 72 tamper cases rejected | [campaign](theory/tamper_evidence.md) |
 | Rollback and consistent rewrite pass verification | [notebook 2](book/02_tamper_detection.ipynb) |
 | One flipped input bit changes about 128 of 256 digest bits | [hash chain](theory/hash_chain.md) |
-| East-west coarsening shrinks with cos(latitude) | [redaction](theory/redaction.md) |
+| East-west coarsening step scales with 1/cos(latitude) | [redaction](theory/redaction.md) |
 
 All figures come from scripts in `scripts/figures/` run on SYNTHETIC ledgers.

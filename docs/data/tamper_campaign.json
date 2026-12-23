@@ -425,43 +425,43 @@
       "mutation": "delete entry file",
       "entry": 0,
       "detected": true,
-      "failed_entry": "000005.json",
-      "error": "Entry count mismatch: head expects 6, found 5."
+      "failed_entry": "000000.json",
+      "error": "Entry count mismatch: head expects 6, found 5. First missing entry: 000000.json."
     },
     {
       "mutation": "delete entry file",
       "entry": 1,
       "detected": true,
-      "failed_entry": "000005.json",
-      "error": "Entry count mismatch: head expects 6, found 5."
+      "failed_entry": "000001.json",
+      "error": "Entry count mismatch: head expects 6, found 5. First missing entry: 000001.json."
     },
     {
       "mutation": "delete entry file",
       "entry": 2,
       "detected": true,
-      "failed_entry": "000005.json",
-      "error": "Entry count mismatch: head expects 6, found 5."
+      "failed_entry": "000002.json",
+      "error": "Entry count mismatch: head expects 6, found 5. First missing entry: 000002.json."
     },
     {
       "mutation": "delete entry file",
       "entry": 3,
       "detected": true,
-      "failed_entry": "000005.json",
-      "error": "Entry count mismatch: head expects 6, found 5."
+      "failed_entry": "000003.json",
+      "error": "Entry count mismatch: head expects 6, found 5. First missing entry: 000003.json."
     },
     {
       "mutation": "delete entry file",
       "entry": 4,
       "detected": true,
-      "failed_entry": "000005.json",
-      "error": "Entry count mismatch: head expects 6, found 5."
+      "failed_entry": "000004.json",
+      "error": "Entry count mismatch: head expects 6, found 5. First missing entry: 000004.json."
     },
     {
       "mutation": "delete entry file",
       "entry": 5,
       "detected": true,
       "failed_entry": "000005.json",
-      "error": "Entry count mismatch: head expects 6, found 5."
+      "error": "Entry count mismatch: head expects 6, found 5. First missing entry: 000005.json."
     },
     {
       "mutation": "swap with next entry",
@@ -502,8 +502,8 @@
       "mutation": "append forged entry",
       "entry": 5,
       "detected": true,
-      "failed_entry": "000005.json",
-      "error": "Entry count mismatch: head expects 6, found 7."
+      "failed_entry": "000006.json",
+      "error": "Entry count mismatch: head expects 6, found 7. First unexpected file: 000006.json."
     }
   ]
 }
