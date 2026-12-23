@@ -106,11 +106,11 @@ Tests include acceptance tests L1 to L5, run in CI with ruff, pyright and a lice
 | Item | State (2026-12-22) |
 |---|---|
 | Hash chain, publish, verify | Implemented, tested |
-| Redaction, coarsening | Implemented, tested (east-west coarsening is finer than requested away from the equator; see limitations) |
+| Redaction, coarsening | Implemented, tested (grid is about the requested size in both directions at any latitude; see limitations) |
 | Static site | Implemented, tested (escaping, banners, no scripts) |
 | Signing | Stub only |
 | Concurrency control | None; one writer at a time |
-| Release | v0.1.0, alpha |
+| Release | v0.1.1, alpha |
 
 ## Provenance tags
 
